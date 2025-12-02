@@ -1,0 +1,220 @@
+:root {
+  /* Jungle Theme Palette */
+  --bg-gradient: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+  /* Deep green to leaf green */
+  --glass-bg: rgba(20, 40, 30, 0.4);
+  /* Darker, organic glass */
+  --glass-border: rgba(144, 238, 144, 0.2);
+  /* Light green border hint */
+  --text-primary: #f0fdf4;
+  /* Very light mint/white */
+  --text-secondary: #a7f3d0;
+  /* Soft green text */
+  --accent-color: #fbbf24;
+  /* Golden yellow (sunlight/flower) */
+  --circle-bg: rgba(0, 0, 0, 0.2);
+  --font-main: "Fira Sans", sans-serif;
+  --font-mono: "Fira Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-main);
+  color: var(--text-primary);
+  background-image: var(--bg-gradient);
+  background-size: cover;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+h1 {
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  color: var(--accent-color);
+  /* Pop of color for title */
+}
+
+.app-message {
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.app-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  /* Adds space between elements to prevent overlap */
+  /* Removed fixed height to allow content to grow */
+}
+
+.app-circle {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  /* Removed top/bottom margin as gap handles it */
+  background: var(--circle-bg);
+  border-radius: 50%;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  /* Prevent circle from shrinking */
+}
+
+.circle-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.semi-circle {
+  position: absolute;
+  width: 110px;
+  height: 220px;
+  box-sizing: border-box;
+  border: 10px solid transparent;
+  /* Slightly thicker for bolder look */
+}
+
+.left-side {
+  top: 0;
+  left: 0;
+  transform-origin: right center;
+  transform: rotate(0deg);
+  border-top-left-radius: 110px;
+  border-bottom-left-radius: 110px;
+  border-right: none;
+  z-index: 1;
+}
+
+.right-side {
+  top: 0;
+  left: 110px;
+  transform-origin: left center;
+  transform: rotate(0deg);
+  border-top-right-radius: 110px;
+  border-bottom-right-radius: 110px;
+  border-left: none;
+}
+
+/* The background circle track */
+.circle {
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* The progress indicator */
+.circle-mask {
+  border-color: var(--accent-color);
+}
+
+.app-counter-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  z-index: 2;
+}
+
+.app-counter-box p {
+  font-family: var(--font-mono);
+  font-size: 3.5rem;
+  margin: 0;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  font-weight: 700;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.btn-start:hover {
+  background: var(--accent-color);
+  color: #134e5e;
+  border-color: var(--accent-color);
+}
+
+.btn-pause:hover {
+  background: #f59e0b;
+  /* Orange */
+  color: #134e5e;
+  border-color: #f59e0b;
+}
+
+.btn-reset:hover {
+  background: #ef4444;
+  /* Red */
+  color: white;
+  border-color: #ef4444;
+}
+
+footer {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+}
